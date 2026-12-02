@@ -18,7 +18,10 @@ class UserMatchFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+              'user_one_id' => User::factory(),
+            'user_two_id' => User::factory(),
+            'message_count' => 0,
+            'unmatched_at' => null,
         ];
     }
 }

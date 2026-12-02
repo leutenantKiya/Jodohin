@@ -18,7 +18,21 @@ class MessageFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'match_id' => UserMatch::factory(),
+            'sender_id' => function (array $attributes) {
+                $match = UserMatch::find($attributes['match_id']);
+
+                return fake()->randomElement([$match->user_one_id, $match->user_two_id]);
+            },
+            'body' => fake()->sentence(),
+            'read_at' => null,
         ];
+    }
+
+    public function read(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'read_at' => now(),
+        ]);
     }
 }

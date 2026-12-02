@@ -18,7 +18,10 @@ class CampusFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => 'Universitas ' . fake()->unique()->lastName(),
+            'city' => fake()->randomElement(['Yogyakarta', 'Sleman', 'Bantul']),
+            'lat' => fake()->latitude(-7.85, -7.70),
+            'lng' => fake()->longitude(110.30, 110.45),
         ];
     }
 }
