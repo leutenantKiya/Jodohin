@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\PrefGender;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -63,6 +64,7 @@ class Profile extends Model
             'birth_date' => 'date',
             'lat' => 'decimal:7',
             'lng' => 'decimal:7',
+            'pref_gender' => PrefGender::class,
         ];
     }
 }

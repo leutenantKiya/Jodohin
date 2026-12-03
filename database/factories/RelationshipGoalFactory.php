@@ -11,6 +11,18 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class RelationshipGoalFactory extends Factory
 {
     /**
+     * Daftar tujuan hubungan standar untuk master data.
+     */
+    public const GOALS = [
+        'Pacaran serius',
+        'Teman ngobrol',
+        'Teman belajar',
+        'Masih mencari tahu',
+        'Santai dulu',
+        'Teman jalan',
+    ];
+
+    /**
      * Define the model's default state.
      *
      * @return array<string, mixed>
@@ -18,14 +30,7 @@ class RelationshipGoalFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->randomElement([
-                'Pacaran serius',
-                'Teman ngobrol',
-                'Teman belajar',
-                'Masih mencari tahu',
-                'Santai dulu',
-                'Teman jalan',
-            ]),
+            'name' => fake()->randomElement(self::GOALS),
         ];
     }
 }
