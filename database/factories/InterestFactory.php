@@ -18,7 +18,13 @@ class InterestFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+           'name' => fake()->unique()->randomElement([
+                'Musik', 'Olahraga', 'Film', 'Kuliner', 'Traveling',
+                'Membaca', 'Gaming', 'Fotografi', 'Coding', 'Seni',
+                'Hiking', 'Kopi', 'Anime', 'Basket', 'Futsal',
+                'Menulis', 'Podcast', 'Fashion', 'Volunteer', 'Organisasi',
+            ]),
         ];
     }
 }
+

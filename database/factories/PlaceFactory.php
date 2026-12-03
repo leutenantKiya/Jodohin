@@ -18,7 +18,10 @@ class PlaceFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'campus_id' => Campus::factory(),
+            'name' => fake()->words(2, true),
+            'address' => fake()->streetAddress(),
+            'category' => fake()->randomElement(['Cafet', 'Lab', 'Perpustakaan', 'Grha Samapta']),
         ];
     }
 }
