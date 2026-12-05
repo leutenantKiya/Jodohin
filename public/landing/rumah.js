@@ -180,16 +180,21 @@
             toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2200);
         }
 
+        // Opasitas stempel SUKA / LEWAT (nama --like-o, bukan --like, karena --like = warna hijau)
+        function setStamp(card, like, nope) {
+            card.style.setProperty('--like-o', like);
+            card.style.setProperty('--nope-o', nope);
+        }
+
         function fling(card, dir) {
             if (!card) return;
             card.style.transform = '';
             card.style.setProperty('--dir', dir);
-            card.style.setProperty('--like', dir > 0 ? 1 : 0);
-            card.style.setProperty('--nope', dir < 0 ? 1 : 0);
+            setStamp(card, dir > 0 ? 1 : 0, dir < 0 ? 1 : 0);
             card.classList.add('is-gone');
             const name = card.dataset.name;
             if (dir > 0 && card.hasAttribute('data-match')) {
-                setTimeout(() => { matchPanel.hidden = false; $('a, button', matchPanel).focus({ preventScroll: true }); }, 350);
+                setTimeout(() => { matchPanel.hidden = false; $('input', matchPanel).focus({ preventScroll: true }); }, 350);
                 say(`Kamu dan ${name} saling suka. Chat sudah terbuka.`);
             } else if (dir > 0) {
                 showToast(`Kamu suka ${name}. Kalau ${name} juga suka, kalian match.`);
@@ -215,8 +220,7 @@
             drag.dx = e.clientX - drag.sx;
             const dy = (e.clientY - drag.sy) * 0.2;
             drag.card.style.transform = `translate(${drag.dx}px, ${dy}px) rotate(${drag.dx / 16}deg)`;
-            drag.card.style.setProperty('--like', Math.max(0, Math.min(drag.dx / 100, 1)));
-            drag.card.style.setProperty('--nope', Math.max(0, Math.min(-drag.dx / 100, 1)));
+            setStamp(drag.card, Math.max(0, Math.min(drag.dx / 100, 1)), Math.max(0, Math.min(-drag.dx / 100, 1)));
         });
         const end = () => {
             if (!drag) return;
@@ -228,8 +232,7 @@
                 fling(card, dx > 0 ? 1 : -1);
             } else {
                 card.style.transform = '';
-                card.style.setProperty('--like', 0);
-                card.style.setProperty('--nope', 0);
+                setStamp(card, 0, 0);
             }
         };
         deck.addEventListener('pointerup', end);
@@ -241,14 +244,25 @@
         }));
 
         $('[data-match-close]').addEventListener('click', () => { matchPanel.hidden = true; });
-        matchPanel.addEventListener('click', (e) => { if (e.target.closest('[data-goto]')) matchPanel.hidden = true; });
+
+        // Pesan pertama dari layar "Saling suka!" -> masuk ke chat di dapur
+        $('[data-match-send]').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = $('input', e.currentTarget);
+            const text = input.value.trim() || 'Hai Mochi!';
+            input.value = '';
+            matchPanel.hidden = true;
+            const chatEl = $('[data-chat]');
+            if (chatEl) chatEl.dispatchEvent(new CustomEvent('first-message', { detail: text }));
+            goTo($('#dapur'));
+            say(`Pesan terkirim ke Mochi: ${text}`);
+        });
 
         $('[data-deck-reset]').addEventListener('click', () => {
             cards.forEach((c) => {
                 c.classList.remove('is-gone');
                 c.style.removeProperty('--dir');
-                c.style.setProperty('--like', 0);
-                c.style.setProperty('--nope', 0);
+                setStamp(c, 0, 0);
             });
             refresh();
             say('Kartu diulang dari awal.');
@@ -282,6 +296,16 @@
             scrollLog();
             return p;
         }
+
+        chat.addEventListener('first-message', (e) => {
+            const p = document.createElement('p');
+            p.className = 'msg msg--me';
+            p.textContent = e.detail;
+            // Sebelum skrip chat jalan: taruh paling atas. Sesudahnya: taruh di akhir.
+            const firstStep = $('[data-step][hidden]', log);
+            log.insertBefore(p, played ? typing : (firstStep || typing));
+            scrollLog();
+        });
 
         chat.addEventListener('reveal', async () => {
             if (played) return;
