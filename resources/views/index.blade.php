@@ -13,7 +13,7 @@
 <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap">
 {{-- ?v= berubah tiap file diedit, jadi browser tidak memakai CSS/JS lama dari cache --}}
 <link rel="stylesheet" href="{{ asset('landing/rumah.css') }}?v={{ filemtime(public_path('landing/rumah.css')) }}">
 <script>document.documentElement.classList.add('js')</script>
@@ -39,12 +39,22 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
         <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
+    <linearGradient id="grad-brand" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#fd2f6e"/>
+        <stop offset=".55" stop-color="#ff5864"/>
+        <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    {{-- Logo Jodohin: hati bertelinga kucing --}}
+    <symbol id="mark" viewBox="0 0 40 40">
+        <path d="M8.5 15 L9.5 3.5 L17.5 10 Z M31.5 15 L30.5 3.5 L22.5 10 Z" fill="url(#grad-brand)"/>
+        <path d="M20 36 C6 27 3.5 17 9 12 C13 8.5 18 10 20 14 C22 10 27 8.5 31 12 C36.5 17 34 27 20 36 Z" fill="url(#grad-brand)"/>
+    </symbol>
 </svg>
 
 <header class="top">
     <a class="logo" href="{{ url('/') }}" aria-label="Jodohin, ke awal">
-        Jodohin
-        <svg class="logo__paw" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="10" ry="8"/><circle cx="8" cy="16" r="4.5"/><circle cx="15.5" cy="8.5" r="4.5"/><circle cx="24.5" cy="8.5" r="4.5"/><circle cx="32" cy="16" r="4.5"/></svg>
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg></span>
+        jodohin
     </a>
     <nav class="top__nav" aria-label="Utama">
         <details class="toc" data-toc>
@@ -59,10 +69,10 @@
             </ol>
         </details>
         @auth
-            <a class="btn btn--pink" href="{{ route('dashboard') }}">Buka dashboard</a>
+            <a class="btn btn--grad" href="{{ route('dashboard') }}">Buka dashboard</a>
         @else
             <a class="top__link" href="{{ route('login') }}">Masuk</a>
-            <a class="btn btn--pink" href="{{ route('register') }}">Buat akun</a>
+            <a class="btn btn--grad" href="{{ route('register') }}">Buat akun</a>
         @endauth
     </nav>
 </header>
@@ -72,25 +82,51 @@
 <div class="stage">
 <div class="track" data-track>
 
-    {{-- ============ 0. Rencana (karton) ============ --}}
-    <section class="room room--karton" id="mulai" style="--rw:64" aria-labelledby="judul-mulai">
-        <div class="intro">
-            <h1 id="judul-mulai" class="intro__title">Aplikasi kencan untuk sesama mahasiswa</h1>
-            <div class="paper paper--list">
-                <span class="tape tape--tl" aria-hidden="true"></span>
-                <span class="tape tape--br" aria-hidden="true"></span>
-                <p class="paper__head">Rencana Oyen malam ini</p>
-                <ol class="todo">
-                    <li><a href="#kamar" data-goto><span>01</span>Rapikan profil di depan cermin.</a></li>
-                    <li><a href="#ruang-tamu" data-goto><span>02</span>Swipe kandidat sambil rebahan di sofa.</a></li>
-                    <li><a href="#dapur" data-goto><span>03</span>Balas chat sambil masak.</a></li>
-                    <li><a href="#ruang-makan" data-goto><span>04</span>Atur janji ketemuan di kampus.</a></li>
-                </ol>
+    {{-- ============ 0. Hero (gradien, gaya app kencan) ============ --}}
+    <section class="room room--hero" id="mulai" style="--rw:120" aria-labelledby="judul-mulai">
+        <div class="hero">
+            <div class="hero__text">
+                <p class="hero__kicker">Aplikasi kencan untuk sesama mahasiswa</p>
+                <h1 id="judul-mulai">Swipe kanan, ketemuan di kampus.</h1>
+                <p class="hero__lead">Lihat profil sesama mahasiswa dan swipe kanan kalau suka. Begitu saling suka, chat terbuka dan kalian bisa janjian di cafet atau perpus.</p>
+                <div class="hero__cta">
+                    @auth
+                        <a class="btn btn--light" href="{{ route('dashboard') }}">Buka dashboard</a>
+                    @else
+                        <a class="btn btn--light" href="{{ route('register') }}">Buat akun</a>
+                        <a class="btn btn--outline" href="{{ route('login') }}">Masuk</a>
+                    @endauth
+                </div>
+                <a class="hero__hint" href="#kamar" data-goto>Scroll, ikut Oyen keliling rumah
+                    <svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 18 C20 8 36 24 52 14 M42 6 L54 14 L44 24" fill="none"/></svg>
+                </a>
             </div>
-            <p class="intro__hint">Scroll terus, Oyen jalan ke kanan
-                <svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 18 C20 8 36 24 52 14 M42 6 L54 14 L44 24" fill="none"/></svg>
-            </p>
-            <p class="intro__small">(barang di rumah juga boleh diklik)</p>
+
+            <div class="hero__fan" aria-hidden="true">
+                @foreach ([
+                    ['name' => 'Kiko', 'age' => 20, 'prodi' => 'DKV', 'kind' => 'bunny', 'fur' => '#e4def0', 'bg' => '#f8e3a1', 'r' => -13, 'tx' => -34],
+                    ['name' => 'Bento', 'age' => 22, 'prodi' => 'Teknik Informatika', 'kind' => 'dog', 'fur' => '#e6a15a', 'bg' => '#bfe3f1', 'r' => 11, 'tx' => 34],
+                    ['name' => 'Mochi', 'age' => 21, 'prodi' => 'Sastra Inggris', 'kind' => 'cat', 'fur' => '#fbf6ee', 'bg' => '#f7c6d0', 'r' => -2, 'tx' => 0],
+                ] as $mini)
+                    <div class="mini" style="--r: {{ $mini['r'] }}deg; --tx: {{ $mini['tx'] }}%; --bg: {{ $mini['bg'] }}">
+                        @include('landing.avatar', ['kind' => $mini['kind'], 'fur' => $mini['fur']])
+                        <div class="mini__info">
+                            <p class="mini__name">{{ $mini['name'] }} <span>{{ $mini['age'] }}</span></p>
+                            <p>{{ $mini['prodi'] }}</p>
+                        </div>
+                        @if ($loop->last)
+                            <span class="mini__stamp">SUKA</span>
+                        @endif
+                    </div>
+                @endforeach
+                <div class="fan-btns">
+                    <span class="fab fab--nope"><svg viewBox="0 0 40 40"><path d="M12 12 L28 28 M28 12 L12 28"/></svg></span>
+                    <span class="fab fab--like"><svg viewBox="0 0 40 40"><path d="M20 33 C6 23 5 13 12 10 C16 8 19 11 20 14 C21 11 24 8 28 10 C35 13 34 23 20 33 Z"/></svg></span>
+                </div>
+                <svg class="float-heart float-heart--1" viewBox="0 0 40 40"><path d="M20 33 C6 23 5 13 12 10 C16 8 19 11 20 14 C21 11 24 8 28 10 C35 13 34 23 20 33 Z"/></svg>
+                <svg class="float-heart float-heart--2" viewBox="0 0 40 40"><path d="M20 33 C6 23 5 13 12 10 C16 8 19 11 20 14 C21 11 24 8 28 10 C35 13 34 23 20 33 Z"/></svg>
+                <svg class="float-heart float-heart--3" viewBox="0 0 40 40"><path d="M20 33 C6 23 5 13 12 10 C16 8 19 11 20 14 C21 11 24 8 28 10 C35 13 34 23 20 33 Z"/></svg>
+            </div>
         </div>
     </section>
 
@@ -150,10 +186,12 @@
                 <path d="M60 606 L42 634 M240 606 L258 634" fill="none"/>
             </svg>
             <div class="mirror__card" aria-live="polite">
-                <p class="mirror__name">Oyen, 21</p>
-                <p>Teknik Informatika</p>
-                <p class="mirror__goal">Tujuan: <b data-goal-out>Teman belajar</b></p>
-                <p><b data-interest-out>3</b> minat dipilih</p>
+                <div class="mirror__pic">@include('landing.avatar', ['kind' => 'cat', 'fur' => '#f0913f', 'stripes' => true])</div>
+                <div class="mirror__info">
+                    <p class="mirror__name">Oyen <span>21</span></p>
+                    <p>Teknik Informatika</p>
+                    <p class="mirror__goal">♥ <b data-goal-out>Teman belajar</b> · <b data-interest-out>3</b> minat</p>
+                </div>
             </div>
         </div>
 
@@ -220,45 +258,60 @@
         </div>
 
         <div class="phone wall-hang" style="--x:117;--y:10;--w:36" data-phone>
-            <div class="phone__screen">
-                <p class="phone__bar"><span>Jodohin</span><span data-deck-count>4 kartu</span></p>
+            <div class="phone__screen app">
+                <div class="app__top">
+                    <span class="app__logo"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>jodohin</span>
+                    <span class="app__count" data-deck-count>4 kartu</span>
+                </div>
                 <div class="deck" data-deck>
                     <div class="deck__empty" data-deck-empty hidden>
                         <p>Kartu habis untuk malam ini.</p>
-                        <button class="btn btn--paper" type="button" data-deck-reset>Ulang kartunya</button>
+                        <button class="btn btn--grad" type="button" data-deck-reset>Ulang kartunya</button>
                     </div>
                     @foreach ($cards as $card)
                         <article class="card" data-card data-name="{{ $card['name'] }}" @if ($card['match']) data-match @endif aria-label="{{ $card['name'] }}, {{ $card['age'] }} tahun">
                             <div class="card__pic" style="--bg: {{ $card['bg'] }}">
                                 @include('landing.avatar', ['kind' => $card['kind'], 'fur' => $card['fur']])
-                                <span class="stamp stamp--like" aria-hidden="true">SUKA</span>
-                                <span class="stamp stamp--nope" aria-hidden="true">LEWAT</span>
                             </div>
+                            <span class="stamp stamp--like" aria-hidden="true">SUKA</span>
+                            <span class="stamp stamp--nope" aria-hidden="true">LEWAT</span>
                             <div class="card__info">
-                                <p class="card__name">{{ $card['name'] }}, {{ $card['age'] }}</p>
-                                <p class="card__meta">{{ $card['prodi'] }} · {{ $card['dist'] }}</p>
-                                <p class="card__goal">{{ $card['goal'] }}</p>
-                                <p class="card__tags">@foreach ($card['tags'] as $tag)<span>{{ $tag }}</span>@endforeach</p>
+                                <p class="card__name">{{ $card['name'] }} <span>{{ $card['age'] }}</span></p>
+                                <p class="card__meta">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                                    {{ $card['dist'] }} · {{ $card['prodi'] }}
+                                </p>
+                                <p class="card__tags"><span class="is-goal">♥ {{ $card['goal'] }}</span>@foreach ($card['tags'] as $tag)<span>{{ $tag }}</span>@endforeach</p>
                             </div>
                         </article>
                     @endforeach
                 </div>
                 <div class="swipe-btns">
                     <button class="swipe-btn swipe-btn--nope" type="button" data-swipe="nope" aria-label="Lewati">
-                        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 11 L29 29 M29 11 L11 29" fill="none"/></svg>
+                        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 L28 28 M28 12 L12 28"/></svg>
                     </button>
                     <button class="swipe-btn swipe-btn--like" type="button" data-swipe="like" aria-label="Suka">
                         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33 C6 23 5 13 12 10 C16 8 19 11 20 14 C21 11 24 8 28 10 C35 13 34 23 20 33 Z"/></svg>
                     </button>
                 </div>
+                <nav class="app__tabs" aria-hidden="true">
+                    <span class="is-on"><svg viewBox="0 0 40 40"><use href="#mark"/></svg></span>
+                    <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></svg></span>
+                    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg></span>
+                </nav>
+
                 <div class="match" data-match-panel hidden>
                     <p class="match__title">Saling suka!</p>
+                    <p class="match__sub">Kamu dan Mochi saling suka. Chat sudah terbuka.</p>
                     <div class="match__pair" aria-hidden="true">
-                        @include('landing.avatar', ['kind' => 'cat', 'fur' => '#f0913f', 'stripes' => true])
-                        @include('landing.avatar', ['kind' => 'cat', 'fur' => '#fbf6ee'])
+                        <span>@include('landing.avatar', ['kind' => 'cat', 'fur' => '#f0913f', 'stripes' => true])</span>
+                        <span>@include('landing.avatar', ['kind' => 'cat', 'fur' => '#fbf6ee'])</span>
                     </div>
-                    <p>Oyen dan Mochi saling suka. Chat sudah terbuka.</p>
-                    <a class="btn btn--paper" href="#dapur" data-goto>Ke dapur, mulai chat</a>
+                    <form class="match__send" data-match-send>
+                        <label class="sr-only" for="pesan-pertama">Pesan pertama untuk Mochi</label>
+                        <input id="pesan-pertama" name="pesan" type="text" placeholder="Bilang hai ke Mochi…" autocomplete="off" maxlength="80">
+                        <button class="btn btn--grad" type="submit">Kirim</button>
+                    </form>
                     <button class="match__close" type="button" data-match-close>Lanjut swipe</button>
                 </div>
                 <p class="toast" data-toast aria-hidden="true"></p>
@@ -365,10 +418,11 @@
         </button>
 
         <div class="phone phone--chat wall-hang" style="--x:116;--y:10;--w:40" data-chat data-reveal>
-            <div class="phone__screen">
+            <div class="phone__screen app">
                 <div class="chat__head">
-                    @include('landing.avatar', ['kind' => 'cat', 'fur' => '#fbf6ee'])
-                    <p><b>Mochi</b><span>Sastra Inggris · baru match</span></p>
+                    <svg class="chat__back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
+                    <span class="chat__ava">@include('landing.avatar', ['kind' => 'cat', 'fur' => '#fbf6ee'])</span>
+                    <p><b>Mochi</b><span>Match sejak barusan</span></p>
                 </div>
                 <div class="chat__log" data-chat-log aria-live="polite">
                     <p class="msg" data-step hidden>Hai Oyen! Kamu juga suka baca ya?</p>
@@ -379,7 +433,7 @@
                 <div class="chat__replies" data-replies hidden>
                     <p class="chat__hint">Balas atas nama Oyen:</p>
                     <button class="chip-btn" type="button" data-reply="Perpustakaan">Boleh, di perpus Kamis sore?</button>
-                    <button class="chip-btn" type="button" data-reply="Kantin">Kantin aja, sambil makan.</button>
+                    <button class="chip-btn" type="button" data-reply="Cafet">Di cafet aja, sambil makan.</button>
                 </div>
             </div>
         </div>
@@ -463,13 +517,13 @@
                 <p class="invite__from">Ajakan dari <b>Mochi</b> · Kamis, 15.00</p>
                 <fieldset class="chips">
                     <legend>Tempat</legend>
-                    @foreach (['Kantin', 'Lab', 'Perpustakaan', 'Grha Samapta'] as $place)
+                    @foreach (['Cafet', 'Lab', 'Perpustakaan', 'Grha Samapta'] as $place)
                         <label class="chip"><input type="radio" name="tempat" value="{{ $place }}" @checked($place === 'Perpustakaan')><span>{{ $place }}</span></label>
                     @endforeach
                 </fieldset>
                 <div class="invite__actions">
-                    <button class="btn btn--pink" type="button" data-answer="accept">Terima</button>
-                    <button class="btn btn--paper" type="button" data-answer="decline">Tolak</button>
+                    <button class="btn btn--grad" type="button" data-answer="accept">Terima</button>
+                    <button class="btn btn--soft" type="button" data-answer="decline">Tolak</button>
                 </div>
                 <p class="invite__status" data-invite-status aria-live="polite">Status: menunggu jawaban Oyen.</p>
             </form>
@@ -485,7 +539,7 @@
     </section>
 
     {{-- ============ 5. Pintu depan: daftar ============ --}}
-    <section class="room room--pintu" id="pintu" style="--rw:116" aria-labelledby="judul-pintu">
+    <section class="room room--pintu" id="pintu" style="--rw:126" aria-labelledby="judul-pintu">
         <div class="thing floor-stand" style="--x:8;--w:30" aria-hidden="true">
             <svg class="art" viewBox="0 0 340 720">
                 <rect x="0" y="0" width="340" height="720" rx="10" fill="#fffaf0"/>
@@ -503,24 +557,28 @@
             <span class="bubble" aria-hidden="true"></span>
         </button>
 
-        <div class="karton-end">
-            <div class="paper">
-                <span class="tape tape--tl" aria-hidden="true"></span>
-                <span class="tape tape--br" aria-hidden="true"></span>
-                <p class="tag">Pintu depan</p>
-                <h2 id="judul-pintu">Tur selesai. Sekarang giliranmu.</h2>
-                <p>Buat akun, rapikan profil, lalu mulai swipe sesama mahasiswa.</p>
-                <div class="cta">
+        <div class="end">
+            <div class="end__body">
+                <p class="hero__kicker">Pintu depan</p>
+                <h2 id="judul-pintu">Tur selesai. Sekarang giliranmu swipe.</h2>
+                <p class="hero__lead">Buat akun, rapikan profil, lalu mulai cari teman kencan sesama mahasiswa.</p>
+                <div class="hero__cta">
                     @auth
-                        <a class="btn btn--pink" href="{{ route('dashboard') }}">Buka dashboard</a>
+                        <a class="btn btn--light" href="{{ route('dashboard') }}">Buka dashboard</a>
                     @else
-                        <a class="btn btn--pink" href="{{ route('register') }}">Buat akun</a>
-                        <a class="btn btn--paper" href="{{ route('login') }}">Masuk</a>
+                        <a class="btn btn--light" href="{{ route('register') }}">Buat akun</a>
+                        <a class="btn btn--outline" href="{{ route('login') }}">Masuk</a>
                     @endauth
                 </div>
-                <p class="note__small"><a href="#mulai" data-goto>Kembali ke awal tur</a></p>
+                <p class="end__small"><a href="#mulai" data-goto>Kembali ke awal tur</a> · © {{ date('Y') }} Jodohin</p>
             </div>
-            <p class="legal">© {{ date('Y') }} Jodohin</p>
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker__row">
+                    @for ($i = 0; $i < 2; $i++)
+                        <span>Swipe kanan</span><b>♥</b><span>Saling suka</span><b>♥</b><span>Chat</span><b>♥</b><span>Ketemuan di kampus</span><b>♥</b>
+                    @endfor
+                </div>
+            </div>
         </div>
     </section>
 
