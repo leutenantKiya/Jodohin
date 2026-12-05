@@ -21,6 +21,27 @@ class UserMatch extends Model
         'user_two_id',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (UserMatch $match): void {
+            if ($match->user_one_id === null || $match->user_two_id === null) {
+                return;
+            }
+
+            $one = (int) $match->user_one_id;
+            $two = (int) $match->user_two_id;
+
+            if ($one === $two) {
+                throw new \LogicException('UserMatch tidak boleh menghubungkan user yang sama.');
+            }
+
+            if ($one > $two) {
+                $match->user_one_id = $two;
+                $match->user_two_id = $one;
+            }
+        });
+    }
+
     public function userOne(): BelongsTo {
         return $this->belongsTo(User::class, 'user_one_id');
     }
